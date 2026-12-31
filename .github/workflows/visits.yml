@@ -1,0 +1,20 @@
+name: visits
+# Makes the tiny file that the web page uses as its visit counter. Only needs to run once.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/visits.yml]
+permissions:
+  contents: write
+jobs:
+  counter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh release view visits -R "$GITHUB_REPOSITORY" && exit 0
+          echo R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 | base64 -d > visit.gif
+          gh release create visits visit.gif -R "$GITHUB_REPOSITORY" --prerelease --title "Visit counter" --notes "Not a download. The web page uses this tiny file to count visits."

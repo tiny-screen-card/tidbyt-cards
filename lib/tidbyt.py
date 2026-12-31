@@ -3,6 +3,9 @@ Your displays, and sending a finished card to them.
 
 settings.json holds one entry per display (copy settings.example.json to start). It is listed in
 .gitignore, so your keys stay on your computer. Without it, cards can still be previewed.
+
+A display with a "server" address is sent its cards by that Tronbyt server. Without one, or with it
+left empty, they go through Tidbyt's own service. Both take the same message.
 """
 import base64
 import json
@@ -68,9 +71,15 @@ def _encode(frames, frame_ms):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def server(d):
+    """Where this display's cards are sent."""
+    s = (d.get("server") or "").strip().rstrip("/") or "https://api.tidbyt.com"
+    return s if "://" in s else "http://" + s
+
+
 def _send(d, image, installation_id):
     body = json.dumps({"image": image, "installationID": installation_id, "background": not NOW}).encode()
-    req = urllib.request.Request(f"https://api.tidbyt.com/v0/devices/{d['device_id']}/push", data=body, method="POST",
+    req = urllib.request.Request(f"{server(d)}/v0/devices/{d['device_id']}/push", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {d['api_key']}", "Content-Type": "application/json"})
     with web.urlopen(req, timeout=15) as r:
         return r.status

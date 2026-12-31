@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Send cards to your Tidbyt.
+Send cards to your Tidbyt or Tronbyt.
 
   python run.py pi --preview       save the card as preview/pi.webp, no Tidbyt needed
   python run.py pi                 add it to the display's rotation

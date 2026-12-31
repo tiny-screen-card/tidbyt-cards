@@ -4,6 +4,7 @@
       "name": "Dublin",
       "device_id": "paste-your-device-id",
       "api_key": "paste-your-key",
+      "server": "",
       "lat": 53.35,
       "lon": -6.26,
       "altitude": 10,

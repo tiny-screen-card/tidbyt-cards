@@ -1,6 +1,6 @@
 # Twelve cards for a very small screen
 
-Animated cards for the [Tidbyt](https://tidbyt.com), a wooden box with 64 × 32 lights on the front. Each one plays for 9.4 seconds.
+Animated cards for the [Tidbyt](https://tidbyt.com), a wooden box with 64 × 32 lights on the front. They also work on a display that runs [Tronbyt](https://tronbyt.com). Each one plays for 9.4 seconds.
 
 **[See all twelve moving](https://tiny-screen-card.github.io/tidbyt-cards/)**
 
@@ -36,10 +36,18 @@ Open `preview/pi.webp` in a web browser to watch it.
 
 1. Copy `settings.example.json` to `settings.json`.
 2. In the Tidbyt phone app, open the display's settings and find **Get API key**. Paste the device ID and key into `settings.json`.
-3. Change the name, `lat`, `lon`, `altitude` (metres) and `timezone` to your own. For `scenery`, pick `mountains`, `desert` or `dublin`.
+3. Leave `server` empty. Change the name, `lat`, `lon`, `altitude` (metres) and `timezone` to your own. For `scenery`, pick `mountains`, `desert` or `dublin`.
 4. Run `python run.py pi`. The card joins the rotation. Add `--now` to see it straight away.
 
-For more than one display, add another entry to the list.
+For more than one display, add another entry to the list. You can mix Tidbyt and Tronbyt.
+
+### If you use Tronbyt
+
+Follow the same steps, with these differences:
+
+- Open the display's settings in your Tronbyt server and copy the **Device ID** and **Device API Key** from there.
+- Set `server` to the address you use to open Tronbyt, such as `"http://192.168.1.20:8000"`.
+- In Tronbyt, set the app cycle time to 10 seconds or more, so each card can finish.
 
 To keep every card fresh, leave this running on a computer that stays on:
 
@@ -53,13 +61,13 @@ Keep `settings.json` to yourself. Anyone with the key can send pictures to your 
 
 - The first `iss` run downloads a 17 MB file and takes longer.
 - Temperatures are in °C and distances in km.
-- Tidbyt refuses cards that are too big. 138 KB is safe.
+- Tidbyt's service refuses cards that are too big. 138 KB is safe.
 
 ## Thanks
 
 The crew temperature idea comes from [SegmentCrew](https://github.com/pcupit/SegmentCrew) by Peter David Cupit. Flags are from [flagcdn.com](https://flagcdn.com), map shapes from [Natural Earth](https://www.naturalearthdata.com), and capital locations from [Wikidata](https://www.wikidata.org). Temperatures are from [Open-Meteo](https://open-meteo.com).
 
-A hobby project, not connected with Tidbyt, SpaceX or any of the data sources. Made with Claude Code.
+A hobby project, not connected with Tidbyt, Tronbyt, SpaceX or any of the data sources. Made with Claude Code.
 
 ## Licence
 
