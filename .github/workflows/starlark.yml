@@ -1,0 +1,48 @@
+name: starlark
+
+# Draws every card with Pixlet, the tool Tronbyt uses, and keeps the pictures for a week.
+on:
+  push:
+    paths: ["apps/**", ".github/workflows/starlark.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pixlet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Pixlet
+        run: |
+          curl -fsSL -o /tmp/pixlet.tar.gz https://github.com/tronbyt/pixlet/releases/download/v0.56.0/pixlet_v0.56.0_linux-amd64.tar.gz
+          echo "2b48dea51736a38ac101f15163336fb9bbc46e932a644f88081fecb07f46817f  /tmp/pixlet.tar.gz" | sha256sum -c
+          mkdir -p /tmp/px && tar -xzf /tmp/pixlet.tar.gz -C /tmp/px && ls -R /tmp/px | head
+          find /tmp/px -name pixlet -type f -exec dirname {} \; >> "$GITHUB_PATH"
+      - name: Render
+        run: |
+          pixlet version
+          mkdir out
+          for d in apps/*/; do
+            n=$(basename "$d")
+            time pixlet render "$d" -o "out/$n.webp"
+          done
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: out
+          retention-days: 7
+      - name: Check
+        run: |
+          bad=0
+          for d in apps/*/; do pixlet check "$d" || bad=1; done
+          if [ $bad = 1 ]; then
+            pixlet lint apps/*/*.star || true
+            pixlet lint --fix apps/*/*.star || true
+            git diff
+          fi
+          exit $bad

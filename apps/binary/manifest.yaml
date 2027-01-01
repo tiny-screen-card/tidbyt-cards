@@ -1,0 +1,9 @@
+---
+id: binary
+name: Binary
+summary: Eight lamps count to 255
+desc: Counts from 0 to 255 in binary on eight coloured lamps, with the same number in decimal and hex, then overflows back to zero.
+author: tiny-screen-card
+fileName: binary.star
+packageName: binary
+category: education
