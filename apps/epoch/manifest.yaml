@@ -1,0 +1,9 @@
+---
+id: epoch
+name: Unix Clock
+summary: Seconds since 1970
+desc: The Unix timestamp as digits and bits, the next round 100 million, and the 2038 bug.
+author: tiny-screen-card
+fileName: epoch.star
+packageName: epoch
+category: clocks

@@ -1,0 +1,9 @@
+---
+id: pi
+name: Pi
+summary: A wheel, a walk and a date
+desc: A wheel rolls out Pi, its digits steer a walk, and today's date is found inside it.
+author: tiny-screen-card
+fileName: pi.star
+packageName: pi
+category: science

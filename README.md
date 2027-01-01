@@ -59,13 +59,13 @@ Keep `settings.json` to yourself. Anyone with the key can send pictures to your 
 
 ## Install from inside Tronbyt (new)
 
-The cards are being rewritten in Starlark, so Tronbyt can run them by itself with no Python. The first one is `binary`.
+The cards are being rewritten in Starlark, so Tronbyt can run them by itself with no Python. Four are ready: **Binary**, **Pi**, **Prime** and **Unix Clock**.
 
 1. In your Tronbyt server, open **Settings** and find **Custom Apps Repository**.
 2. Enter `https://github.com/tiny-screen-card/tidbyt-cards`.
-3. Add **Binary** to your display like any other app.
+3. Add any of the four to your display like any other app.
 
-It passes Pixlet's checks but hasn't been tried on a real Tronbyt display yet. Please [open an issue](https://github.com/tiny-screen-card/tidbyt-cards/issues) to say whether it works.
+They pass Pixlet's checks but haven't been tried on a real Tronbyt display yet. Please [open an issue](https://github.com/tiny-screen-card/tidbyt-cards/issues) to say whether they work.
 
 ## Good to know
 

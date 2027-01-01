@@ -1,0 +1,9 @@
+---
+id: prime
+name: Prime
+summary: A prime number on trial
+desc: A new prime number every 15 minutes. Divisors attack and fail, then its neighbourhood is drawn as an Ulam spiral.
+author: tiny-screen-card
+fileName: prime.star
+packageName: prime
+category: science
